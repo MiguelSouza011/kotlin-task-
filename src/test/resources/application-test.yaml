@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:auth_http;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE}
+    username: ${TEST_DB_USER:sa}
+    password: ${TEST_DB_PASSWORD:}
+  flyway:
+    locations: ${TEST_FLYWAY_LOCATIONS:classpath:db/migration}
+
+auth:
+  email:
+    enabled: true

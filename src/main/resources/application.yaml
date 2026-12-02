@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: task
+  profiles:
+    default: local
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/${POSTGRES_DB:task}
+    username: ${POSTGRES_USER:task}
+    password: ${POSTGRES_PASSWORD:}
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: "OFF"
+    org.hibernate.orm.jdbc.extract: "OFF"
+    org.hibernate.orm.jdbc.error: "OFF"
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"
+
+auth:
+  bootstrap-admin:
+    email: ${AUTH_BOOTSTRAP_ADMIN_EMAIL:${AUTH_ADMIN_EMAIL:}}
+    password: ${AUTH_BOOTSTRAP_ADMIN_PASSWORD:${AUTH_ADMIN_PASSWORD:}}
+  session:
+    ttl-hours: ${AUTH_SESSION_TTL_HOURS:24}
+    activity-touch-interval-seconds: ${AUTH_SESSION_ACTIVITY_TOUCH_INTERVAL_SECONDS:60}
+  login:
+    max-failures: ${AUTH_LOGIN_MAX_FAILURES:5}
+    window-minutes: ${AUTH_LOGIN_WINDOW_MINUTES:15}
+  password-reset:
+    ttl-minutes: ${AUTH_PASSWORD_RESET_TTL_MINUTES:15}
+  email-verification:
+    ttl-hours: ${AUTH_EMAIL_VERIFICATION_TTL_HOURS:24}
+  email:
+    from: ${MAIL_FROM:noreply@localhost}
+    enabled: ${AUTH_EMAIL_ENABLED:false}
